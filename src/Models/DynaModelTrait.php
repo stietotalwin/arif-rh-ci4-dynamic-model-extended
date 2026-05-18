@@ -131,7 +131,7 @@ trait DynaModelTrait
 	 *
 	 * @return self
 	 */
-	public function setTable(string $table, string $primaryKey = null, array $options = null)
+	public function setTable(string $table, ?string $primaryKey = null, ?array $options = null)
 	{
 		$this->table = $table;
 
@@ -219,13 +219,15 @@ trait DynaModelTrait
 	/**
 	 * Find All rows
 	 *
-	 * @param integer $limit
-	 * @param integer $offset
+	 * @param integer|null $limit
+	 * @param integer      $offset
 	 *
 	 * @return null|mixed[]
 	 */
-	public function findAll(int $limit = 0, int $offset = 0)
+	public function findAll(?int $limit = null, int $offset = 0)
 	{
+		$limit ??= 0;
+
 		$builder = $this->builder();
 
 		if ($this->tempUseSoftDeletes === true)
@@ -325,7 +327,7 @@ trait DynaModelTrait
 	 *
 	 * @return boolean    TRUE on success, FALSE on failure
 	 */
-	public function updateBy(array $set = null, $where = null, int $limit = null): bool
+	public function updateBy(?array $set = null, $where = null, ?int $limit = null): bool
 	{
 		return $this->builder->update($this->doProtectFields($set), $where, $limit);
 	}
@@ -651,7 +653,7 @@ trait DynaModelTrait
 	 * @param array|mixed[] $orderBy only accept array of column order
 	 * @param boolean       $escape
 	 */
-	public function setOrderBy($orderBy, bool $escape = null):self
+	public function setOrderBy($orderBy, ?bool $escape = null):self
 	{
 		if (is_array($orderBy))
 		{

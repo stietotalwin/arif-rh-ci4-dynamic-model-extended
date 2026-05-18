@@ -2,7 +2,6 @@
 
 namespace StieTotalWin\DynaModel;
 
-use \CodeIgniter\Config\Config;
 use StieTotalWin\DynaModel\Exceptions\DBException;
 use StieTotalWin\DynaModel\Models\DynaModel;
 
@@ -24,7 +23,7 @@ class DB
 	{
 		if (is_null($DBGroup))
 		{
-			$config  = Config::get('Database');
+			$config  = config('Database');
 			$DBGroup = $config->defaultGroup;
 		}
 

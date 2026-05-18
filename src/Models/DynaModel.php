@@ -29,7 +29,7 @@ class DynaModel extends Model
 	 *
 	 * @return void
 	 */
-	public function __construct(BaseConnection &$db = null, ValidationInterface $validation = null)
+	public function __construct(?BaseConnection &$db = null, ?ValidationInterface $validation = null)
 	{
 		parent::__construct($db, $validation);
 

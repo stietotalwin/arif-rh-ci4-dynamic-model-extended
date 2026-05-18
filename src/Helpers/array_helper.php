@@ -31,8 +31,7 @@ if (! function_exists('array_group_by'))
 		// @codeCoverageIgnoreStart
 		if (! is_string($key) && ! is_int($key) && ! is_float($key) && ! is_callable($key))
 		{
-			trigger_error('array_group_by(): The key should be a string, an integer, or a callback', E_USER_ERROR);
-			return null;
+			throw new \RuntimeException('array_group_by(): The key should be a string, an integer, or a callback');
 		}
 		// @codeCoverageIgnoreEnd
 
