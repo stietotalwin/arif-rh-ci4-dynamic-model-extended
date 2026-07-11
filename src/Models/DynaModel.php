@@ -7,7 +7,7 @@
 
 namespace StieTotalWin\DynaModel\Models;
 
-use CodeIgniter\Database\BaseConnection;
+use CodeIgniter\Database\ConnectionInterface;
 use CodeIgniter\Validation\ValidationInterface;
 use CodeIgniter\Model;
 use StieTotalWin\DynaModel\Models\DynaModelTrait;
@@ -24,12 +24,15 @@ class DynaModel extends Model
 	/**
 	 * Overide Model constructor, to initialize the model
 	 *
-	 * @param \CodeIgniter\Database\BaseConnection        $db
-	 * @param \CodeIgniter\Validation\ValidationInterface $validation
+	 * @param \CodeIgniter\Database\ConnectionInterface<mixed, mixed>|null $db
+	 * @param \CodeIgniter\Validation\ValidationInterface|null             $validation
 	 *
 	 * @return void
 	 */
-	public function __construct(?BaseConnection &$db = null, ?ValidationInterface $validation = null)
+	public function __construct(
+		?ConnectionInterface $db = null,
+		?ValidationInterface $validation = null,
+	)
 	{
 		parent::__construct($db, $validation);
 

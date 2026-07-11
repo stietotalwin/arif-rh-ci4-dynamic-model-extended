@@ -834,6 +834,10 @@ trait DynaModelTrait
 	protected function addRelation($alias, $relationInfo):void
 	{
 		$parentFields = $this->getFieldInfo();
+		$builder      = $this->builder();
+
+		// Keep the logical table name available when DBPrefix changes the physical table name.
+		$builder->from($this->table . ' AS ' . $this->table, true);
 
 		$columns = [];
 

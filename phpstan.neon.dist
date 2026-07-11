@@ -1,10 +1,12 @@
+includes:
+	- phpstan-baseline.neon
+
 parameters:
 	level: 8
 	paths:
 		- src
 		- tests
-	excludes_analyse:
+	excludePaths:
 		- tests/Database/*
-		- tests/DynaModelTest.php:testBelongsTo
-		- tests/DynaModelTest.php:testBelongsToCustom
-	bootstrap: tests/Bootstrap.php
+	bootstrapFiles:
+		- tests/Bootstrap.php

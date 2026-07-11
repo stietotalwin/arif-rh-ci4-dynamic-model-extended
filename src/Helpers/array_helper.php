@@ -1,4 +1,7 @@
 <?php
+
+use CodeIgniter\Helpers\Array\ArrayHelper;
+
 // @codeCoverageIgnoreStart
 if (! function_exists('array_group_by'))
 {
@@ -11,23 +14,30 @@ if (! function_exists('array_group_by'))
 	 * Based on {@author Jake Zatecky}'s {@link https://github.com/jakezatecky/array_group_by array_group_by()} function.
 	 * This variant allows $key to be closures.
 	 *
-	 * @param mixed[] $array   The array to have grouping performed on.
-	 * @param mixed   $key,... The key to group or split by. Can be a _string_,
-	 *                         an _integer_, a _float_, or a _callable_.
+	 * @param mixed[] $array The array to have grouping performed on.
+	 * @param mixed   $key   The key to group or split by. Can be a _string_,
+	 *                       an _integer_, a _float_, a _callable_, or an array
+	 *                       of CodeIgniter dot-notation indexes.
+	 * @param mixed   $keys  Additional legacy keys, or CodeIgniter's include-empty flag.
 	 *
-	 *                         If the key is a callback, it must return
-	 *                         a valid key from the array.
+	 *                       If the key is a callback, it must return
+	 *                       a valid key from the array.
 	 *
-	 *                         If the key is _NULL_, the iterated element is skipped.
+	 *                       If the key is _NULL_, the iterated element is skipped.
 	 *
-	 *                         ```
-	 *                         string|int callback ( mixed $item )
-	 *                         ```
+	 *                       ```
+	 *                       string|int callback ( mixed $item )
+	 *                       ```
 	 *
-	 * @return mixed[]|null Returns a multidimensional array or `null` if `$key` is invalid.
+	 * @return mixed[] Returns a multidimensional array.
 	 */
-	function array_group_by(array $array, $key)
+	function array_group_by(array $array, $key, ...$keys)
 	{
+		if (is_array($key) && ! is_callable($key))
+		{
+			return ArrayHelper::groupBy($array, $key, $keys[0] ?? false);
+		}
+
 		// @codeCoverageIgnoreStart
 		if (! is_string($key) && ! is_int($key) && ! is_float($key) && ! is_callable($key))
 		{
@@ -68,14 +78,11 @@ if (! function_exists('array_group_by'))
 		// @codeCoverageIgnoreStart
 		// Recursively build a nested grouping if more parameters are supplied
 		// Each grouped array value is grouped according to the next sequential key
-		if (func_num_args() > 2)
+		if ($keys !== [])
 		{
-			$args = func_get_args();
-
 			foreach ($grouped as $key => $value)
 			{
-				$params        = array_merge([ $value ], array_slice($args, 2, func_num_args()));
-				$grouped[$key] = call_user_func('array_group_by', ...$params);
+				$grouped[$key] = array_group_by($value, ...$keys);
 			}
 		}
 		// @codeCoverageIgnoreEnd

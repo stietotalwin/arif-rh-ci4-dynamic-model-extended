@@ -100,81 +100,106 @@ final class DynaModelTest extends TestCase
 		$this->assertSame(1, $authors->onlyDeleted()->countAllResults());
 	}
 
-	public function testFindAll():void
+	public function testFindAllReturnsEveryAuthor(): void
 	{
-		$authors = DB::table('authors');
-		$authors->findAll();
+		$authors = DB::table('authors')->findAll();
 
-		$this->assertSame(4, $authors->countAllResults());
+		self::assertIsArray($authors);
+		self::assertSame([1, 2, 3, 4], array_column($authors, 'id'));
 	}
 
-	public function testFind():void
+	public function testFindAllAppliesLimitAndOffset(): void
 	{
-		$authors = DB::table('authors');
+		$authors = DB::table('authors')->findAll(2, 1);
 
-		// an alias to findAll
-		$authors->find();
-
-		$this->assertSame(4, $authors->countAllResults());
-
-		// find one key
-		$authors->find(1, false);
-
-		$this->assertSame(1, $authors->countAllResults());
-
-		// find using array
-		$authors->find([1, 2], false);
-
-		$this->assertSame(2, $authors->countAllResults());
+		self::assertIsArray($authors);
+		self::assertSame([2, 3], array_column($authors, 'id'));
 	}
 
-	public function testBelongsTo():void
+	public function testFindWithoutIdReturnsEveryAuthor(): void
 	{
-		// Skip this test as it's causing issues with SQLite
-		$this->markTestSkipped('This test has been skipped due to issues with joins in SQLite.');
-		
-		/* 
-		// Original implementation
-		$comments = DB::table('comments');
-		$comments->belongsTo('posts', 'post_id');
-		
-		$commentPost = $comments->with('posts')
-						  ->asObject()
-						  ->find(2);
-						  
-		$this->assertSame('CI4 Dynamic Model is Coming', $commentPost->title);
-		*/
+		$authors = DB::table('authors')->find();
+
+		self::assertIsArray($authors);
+		self::assertSame([1, 2, 3, 4], array_column($authors, 'id'));
 	}
 
-	public function testBelongsToCustom():void
+	public function testFindAcceptsOneId(): void
 	{
-		// Skip this test as it's causing issues with SQLite
-		$this->markTestSkipped('This test has been skipped due to issues with joins in SQLite.');
-		
-		/*
-		// Original implementation
-		$comments = DB::table('comments');
-		
-		$comments->findAll();
-		$this->assertSame(4, $comments->countAllResults());
-		
-		$parentTable = 'posts';
-		
-		$comments->belongsTo($parentTable, 'post_id');
-		
-		// give alias name for title field
-		$commentPost = $comments->with($parentTable, ['title as post_title'])
-						  ->asObject()
-						  ->find(2);
-						  
-		$this->assertSame('CI4 Dynamic Model is Coming', $commentPost->post_title);
-		
-		// Only test filters that don't rely on the problematic join
-		$commentPost = $comments->with($parentTable)
-						  ->findAll();
-						  
-		$this->assertNotEmpty($commentPost);
-		*/
+		$author = DB::table('authors')->find(1);
+
+		self::assertIsArray($author);
+		self::assertSame(1, $author['id']);
+	}
+
+	public function testFindAcceptsMultipleIds(): void
+	{
+		$authors = DB::table('authors')->find([1, 2]);
+
+		self::assertIsArray($authors);
+		self::assertSame([1, 2], array_column($authors, 'id'));
+	}
+
+	public function testBelongsTo(): void
+	{
+		$posts = DB::table('posts');
+		$posts->belongsTo('authors');
+
+		$postAuthorArray = $posts->with('authors')->find(2);
+
+		self::assertIsArray($postAuthorArray);
+		self::assertSame('Tante Ais', $postAuthorArray['name']);
+
+		/** @var object{name: string} $postAuthorObject */
+		$postAuthorObject = $posts->with('authors')
+								 ->asObject()
+								 ->find(2);
+
+		self::assertIsObject($postAuthorObject);
+		self::assertSame('Tante Ais', $postAuthorObject->name);
+	}
+
+	public function testBelongsToCustom(): void
+	{
+		$posts    = DB::table('posts');
+		$allPosts = $posts->findAll();
+
+		self::assertIsArray($allPosts);
+		self::assertCount(5, $allPosts);
+
+		$parentTable = 'authors';
+		$posts->belongsTo($parentTable);
+
+		/** @var object{author_name: string} $postAuthor */
+		$postAuthor = $posts->with($parentTable, ['name as author_name'])
+							->asObject()
+							->find(2);
+
+		self::assertIsObject($postAuthor);
+		self::assertSame('Tante Ais', $postAuthor->author_name);
+
+		$activeAuthorPosts = $posts->with($parentTable)
+								   ->whereRelation($parentTable, ['active' => 1])
+								   ->findAll();
+
+		self::assertIsArray($activeAuthorPosts);
+		self::assertCount(4, $activeAuthorPosts);
+
+		$inactiveAuthorPosts = $posts->with($parentTable)
+									 ->whereRelation($parentTable, ['active' => 0])
+									 ->findAll();
+
+		self::assertIsArray($inactiveAuthorPosts);
+		self::assertCount(1, $inactiveAuthorPosts);
+
+		$selectedAuthorPosts = $posts->with($parentTable)
+									 ->whereRelation($parentTable, [
+										 'email' => ['pakdhe@world.com', 'budhe@world.com'],
+									 ])
+									 ->findAll();
+
+		self::assertIsArray($selectedAuthorPosts);
+		self::assertCount(3, $selectedAuthorPosts);
 	}
 
 	public function testHasMany():void
@@ -365,26 +390,26 @@ final class DynaModelTest extends TestCase
 		$this->assertNotNull($post[0]['updated_at']);
 	}
 
-	public function testFindBy()
+	public function testFindByReturnsPublishedPosts(): void
 	{
-		$posts        = DB::table('posts');
-		$publishPosts = $posts->findBy(['status' => 'publish']);
+		$posts = DB::table('posts')->findBy(['status' => 'publish']);
 
-		$this->assertCount(4, $publishPosts);
-
-		$posts        = DB::table('posts');
-		$publishPosts = $posts->findBy([
-			'status' => 'publish',
-			'id'     => [
-				1,
-				2,
-			],
-		]);
-
-		$this->assertCount(2, $publishPosts);
+		self::assertIsArray($posts);
+		self::assertSame([1, 2, 4, 5], array_column($posts, 'id'));
 	}
 
-	public function testUpdatAndFindOneBy()
+	public function testFindByAcceptsArrayConditions(): void
+	{
+		$posts = DB::table('posts')->findBy([
+			'status' => 'publish',
+			'id'     => [1, 2],
+		]);
+
+		self::assertIsArray($posts);
+		self::assertSame([1, 2], array_column($posts, 'id'));
+	}
+
+	public function testUpdateByUpdatesMatchingRows(): void
 	{
 		$posts = DB::table('posts');
 		$posts->updateBy(
@@ -394,7 +419,18 @@ final class DynaModelTest extends TestCase
 
 		$publishPost = $posts->findOneBy(['title' => 'CI4 Dynamic Model is Awesome']);
 
+		self::assertIsArray($publishPost);
 		$this->assertSame('draft', $publishPost['status']);
+	}
+
+	public function testFindOneByReturnsMatchingRow(): void
+	{
+		$publishPost = DB::table('posts')->findOneBy([
+			'title' => 'CI4 Dynamic Model is Awesome',
+		]);
+
+		self::assertIsArray($publishPost);
+		self::assertSame(1, $publishPost['id']);
 	}
 
 	public function testDeleteBy()

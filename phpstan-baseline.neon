@@ -1,0 +1,221 @@
+parameters:
+	ignoreErrors:
+		-
+			message: "#^Parameter \\#1 \\$class of function class_exists expects string, string\\|null given\\.$#"
+			count: 1
+			path: src/Controllers/ApiController.php
+
+		-
+			message: "#^Cannot access property \\$defaultGroup on object\\|null\\.$#"
+			count: 1
+			path: src/DB.php
+
+		-
+			message: "#^Parameter \\#1 \\$message of class StieTotalWin\\\\DynaModel\\\\Exceptions\\\\DBException constructor expects string, array\\<int, string\\>\\|string given\\.$#"
+			count: 1
+			path: src/Exceptions/DBException.php
+
+		-
+			message: "#^Parameter \\#2 \\$args of function lang expects array\\<float\\|int\\|string\\>, array\\<int, string\\|null\\> given\\.$#"
+			count: 1
+			path: src/Exceptions/DBException.php
+
+		-
+			message: "#^Argument of an invalid type array\\|string supplied for foreach, only iterables are supported\\.$#"
+			count: 1
+			path: src/Models/DynaModel.php
+
+		-
+			message: "#^Cannot call method getCompiledSelect\\(\\) on CodeIgniter\\\\Database\\\\BaseBuilder\\|null\\.$#"
+			count: 1
+			path: src/Models/DynaModel.php
+
+		-
+			message: "#^Cannot call method getFirstRow\\(\\) on CodeIgniter\\\\Database\\\\ResultInterface\\|false\\.$#"
+			count: 2
+			path: src/Models/DynaModel.php
+
+		-
+			message: "#^Cannot call method getLastRow\\(\\) on CodeIgniter\\\\Database\\\\ResultInterface\\|false\\.$#"
+			count: 1
+			path: src/Models/DynaModel.php
+
+		-
+			message: "#^Cannot call method getResult\\(\\) on CodeIgniter\\\\Database\\\\ResultInterface\\|false\\.$#"
+			count: 4
+			path: src/Models/DynaModel.php
+
+		-
+			message: "#^Cannot call method join\\(\\) on CodeIgniter\\\\Database\\\\BaseBuilder\\|null\\.$#"
+			count: 1
+			path: src/Models/DynaModel.php
+
+		-
+			message: "#^Cannot call method orderBy\\(\\) on CodeIgniter\\\\Database\\\\BaseBuilder\\|null\\.$#"
+			count: 1
+			path: src/Models/DynaModel.php
+
+		-
+			message: "#^Cannot call method select\\(\\) on CodeIgniter\\\\Database\\\\BaseBuilder\\|null\\.$#"
+			count: 1
+			path: src/Models/DynaModel.php
+
+		-
+			message: "#^Cannot call method update\\(\\) on CodeIgniter\\\\Database\\\\BaseBuilder\\|null\\.$#"
+			count: 1
+			path: src/Models/DynaModel.php
+
+		-
+			message: "#^Cannot call method whereIn\\(\\) on CodeIgniter\\\\Database\\\\BaseBuilder\\|null\\.$#"
+			count: 1
+			path: src/Models/DynaModel.php
+
+		-
+			message: "#^Method StieTotalWin\\\\DynaModel\\\\Models\\\\DynaModel\\:\\:find\\(\\) should return array\\|null but returns array\\|object\\|null\\.$#"
+			count: 1
+			path: src/Models/DynaModel.php
+
+		-
+			message: "#^Method StieTotalWin\\\\DynaModel\\\\Models\\\\DynaModel\\:\\:findBy\\(\\) should return array\\|null but returns array\\|object\\|null\\.$#"
+			count: 1
+			path: src/Models/DynaModel.php
+
+		-
+			message: "#^Method StieTotalWin\\\\DynaModel\\\\Models\\\\DynaModel\\:\\:getDBGroup\\(\\) should return string but returns string\\|null\\.$#"
+			count: 1
+			path: src/Models/DynaModel.php
+
+		-
+			message: "#^Method StieTotalWin\\\\DynaModel\\\\Models\\\\DynaModel\\:\\:last\\(\\) should return array\\|null but returns array\\|object\\|null\\.$#"
+			count: 1
+			path: src/Models/DynaModel.php
+
+		-
+			message: "#^Method StieTotalWin\\\\DynaModel\\\\Models\\\\DynaModel\\:\\:updateBy\\(\\) has parameter \\$set with no value type specified in iterable type array\\.$#"
+			count: 1
+			path: src/Models/DynaModel.php
+
+		-
+			message: "#^PHPDoc tag @param references unknown parameter\\: \\$return$#"
+			count: 1
+			path: src/Models/DynaModel.php
+
+		-
+			message: "#^PHPDoc tag @var for variable \\$db contains generic class CodeIgniter\\\\Database\\\\BaseConnection but does not specify its types\\: TConnection, TResult$#"
+			count: 4
+			path: src/Models/DynaModel.php
+
+		-
+			message: "#^Parameter \\#1 \\$data of method StieTotalWin\\\\DynaModel\\\\Models\\\\DynaModel\\:\\:doProtectFields\\(\\) expects array, array\\|null given\\.$#"
+			count: 1
+			path: src/Models/DynaModel.php
+
+		-
+			message: "#^Property StieTotalWin\\\\DynaModel\\\\Models\\\\DynaModel\\:\\:\\$belongsTo \\(array\\{table\\: string, primaryKey\\?\\: string, relationId\\?\\: string\\}\\) does not accept default value of type array\\{\\}\\.$#"
+			count: 1
+			path: src/Models/DynaModel.php
+
+		-
+			message: "#^Property StieTotalWin\\\\DynaModel\\\\Models\\\\DynaModel\\:\\:\\$belongsTo \\(array\\{table\\: string, primaryKey\\?\\: string, relationId\\?\\: string\\}\\) does not accept non\\-empty\\-array\\<string, array\\{table\\: string, primaryKey\\: mixed, relationId\\: string\\}\\|string\\>\\.$#"
+			count: 1
+			path: src/Models/DynaModel.php
+
+		-
+			message: "#^Property StieTotalWin\\\\DynaModel\\\\Models\\\\DynaModel\\:\\:\\$hasMany \\(array\\{table\\: string, primaryKey\\?\\: string, relationId\\?\\: string, orderBy\\?\\: array\\}\\) does not accept default value of type array\\{\\}\\.$#"
+			count: 1
+			path: src/Models/DynaModel.php
+
+		-
+			message: "#^Property StieTotalWin\\\\DynaModel\\\\Models\\\\DynaModel\\:\\:\\$hasMany \\(array\\{table\\: string, primaryKey\\?\\: string, relationId\\?\\: string, orderBy\\?\\: array\\}\\) does not accept non\\-empty\\-array\\<string, array\\|string\\>\\.$#"
+			count: 1
+			path: src/Models/DynaModel.php
+
+		-
+			message: "#^Property StieTotalWin\\\\DynaModel\\\\Models\\\\DynaModel\\:\\:\\$relationships \\(array\\{mixed\\: array\\|string\\}\\) does not accept default value of type array\\{\\}\\.$#"
+			count: 1
+			path: src/Models/DynaModel.php
+
+		-
+			message: "#^Property StieTotalWin\\\\DynaModel\\\\Models\\\\DynaModel\\:\\:\\$relationships \\(array\\{mixed\\: array\\|string\\}\\) does not accept non\\-empty\\-array\\<string, array\\|string\\|null\\>\\.$#"
+			count: 1
+			path: src/Models/DynaModel.php
+
+		-
+			message: "#^Cannot access offset 'id' on array\\|object\\.$#"
+			count: 2
+			path: tests/DynaModelTest.php
+
+		-
+			message: "#^Cannot access offset 'id' on array\\|object\\|null\\.$#"
+			count: 1
+			path: tests/DynaModelTest.php
+
+		-
+			message: "#^Cannot access property \\$name on array\\|null\\.$#"
+			count: 1
+			path: tests/DynaModelTest.php
+
+		-
+			message: "#^Cannot access property \\$posts on array\\|null\\.$#"
+			count: 1
+			path: tests/DynaModelTest.php
+
+		-
+			message: "#^Method StieTotalWin\\\\DynaModelTests\\\\DynaModelTest\\:\\:testDeleteBy\\(\\) has no return type specified\\.$#"
+			count: 1
+			path: tests/DynaModelTest.php
+
+		-
+			message: "#^Method StieTotalWin\\\\DynaModelTests\\\\DynaModelTest\\:\\:testSoftDeleteBy\\(\\) has no return type specified\\.$#"
+			count: 1
+			path: tests/DynaModelTest.php
+
+		-
+			message: "#^Offset 'name' does not exist on array\\|null\\.$#"
+			count: 3
+			path: tests/DynaModelTest.php
+
+		-
+			message: "#^Offset 'posts' does not exist on array\\|null\\.$#"
+			count: 1
+			path: tests/DynaModelTest.php
+
+		-
+			message: "#^Offset 0 does not exist on array\\|null\\.$#"
+			count: 3
+			path: tests/DynaModelTest.php
+
+		-
+			message: "#^Parameter \\#1 \\$array of function array_key_value expects array, array\\|null given\\.$#"
+			count: 1
+			path: tests/DynaModelTest.php
+
+		-
+			message: "#^Parameter \\#1 \\$id of method StieTotalWin\\\\DynaModel\\\\Models\\\\DynaModel\\:\\:find\\(\\) expects array\\|int\\|string\\|null, int\\|string\\|false given\\.$#"
+			count: 1
+			path: tests/DynaModelTest.php
+
+		-
+			message: "#^Parameter \\#2 \\$array of function dot_array_search expects array, array\\|null given\\.$#"
+			count: 2
+			path: tests/DynaModelTest.php
+
+		-
+			message: "#^Parameter \\#2 \\$haystack of method PHPUnit\\\\Framework\\\\Assert\\:\\:assertCount\\(\\) expects Countable\\|iterable, array\\|null given\\.$#"
+			count: 2
+			path: tests/DynaModelTest.php
+
+		-
+			message: "#^Parameter \\#1 \\$group of static method CodeIgniter\\\\Database\\\\Config\\:\\:connect\\(\\) expects array\\|CodeIgniter\\\\Database\\\\BaseConnection\\|non\\-empty\\-string\\|null, string given\\.$#"
+			count: 1
+			path: tests/DynaModelTestCase.php
+
+		-
+			message: "#^Parameter \\#1 \\$group of static method CodeIgniter\\\\Database\\\\Config\\:\\:seeder\\(\\) expects non\\-empty\\-string\\|null, string given\\.$#"
+			count: 1
+			path: tests/DynaModelTestCase.php
+
+		-
+			message: "#^Property StieTotalWin\\\\DynaModelTests\\\\DynaModelTestCase\\:\\:\\$db with generic class CodeIgniter\\\\Database\\\\BaseConnection does not specify its types\\: TConnection, TResult$#"
+			count: 1
+			path: tests/DynaModelTestCase.php
