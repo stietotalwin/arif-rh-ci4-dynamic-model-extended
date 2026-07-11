@@ -12,41 +12,45 @@ if (! function_exists('array_group_by'))
 	 * Groups an array into arrays by a given key, or set of keys, shared between all array members.
 	 *
 	 * Based on {@author Jake Zatecky}'s {@link https://github.com/jakezatecky/array_group_by array_group_by()} function.
-	 * This variant allows $key to be closures.
+	 * This variant allows $indexes to use the legacy scalar/callable contract.
 	 *
-	 * @param mixed[] $array The array to have grouping performed on.
-	 * @param mixed   $key   The key to group or split by. Can be a _string_,
-	 *                       an _integer_, a _float_, a _callable_, or an array
-	 *                       of CodeIgniter dot-notation indexes.
-	 * @param mixed   $keys  Additional legacy keys, or CodeIgniter's include-empty flag.
+	 * @param mixed[] $array        The array to have grouping performed on.
+	 * @param mixed   $indexes      CodeIgniter indexes, or a legacy scalar/callable key.
+	 * @param mixed   $includeEmpty CodeIgniter's include-empty flag, or the first nested legacy key.
+	 * @param mixed   ...$keys      Additional nested legacy keys.
 	 *
-	 *                       If the key is a callback, it must return
-	 *                       a valid key from the array.
+	 *                              If the key is a callback, it must return
+	 *                              a valid key from the array.
 	 *
-	 *                       If the key is _NULL_, the iterated element is skipped.
+	 *                              If the key is _NULL_, the iterated element is skipped.
 	 *
-	 *                       ```
-	 *                       string|int callback ( mixed $item )
-	 *                       ```
+	 *                              ```
+	 *                              string|int callback ( mixed $item )
+	 *                              ```
 	 *
-	 * @return mixed[] Returns a multidimensional array.
+	 * @return mixed[]
 	 */
-	function array_group_by(array $array, $key, ...$keys)
+	function array_group_by(array $array, $indexes, $includeEmpty = false, ...$keys): array
 	{
-		if (is_array($key) && ! is_callable($key))
+		if (is_array($indexes) && ! is_callable($indexes))
 		{
-			return ArrayHelper::groupBy($array, $key, $keys[0] ?? false);
+			return ArrayHelper::groupBy($array, $indexes, (bool) $includeEmpty);
 		}
 
 		// @codeCoverageIgnoreStart
-		if (! is_string($key) && ! is_int($key) && ! is_float($key) && ! is_callable($key))
+		if (! is_string($indexes) && ! is_int($indexes) && ! is_float($indexes) && ! is_callable($indexes))
 		{
 			throw new \RuntimeException('array_group_by(): The key should be a string, an integer, or a callback');
 		}
 		// @codeCoverageIgnoreEnd
 
-		$func = (! is_string($key) && is_callable($key) ? $key : null);
-		$_key = $key;
+		$func = (! is_string($indexes) && is_callable($indexes) ? $indexes : null);
+		$_key = $indexes;
+
+		if (func_num_args() > 2)
+		{
+			array_unshift($keys, $includeEmpty);
+		}
 
 		// Load the new array, splitting by the target key
 		$grouped = [];
