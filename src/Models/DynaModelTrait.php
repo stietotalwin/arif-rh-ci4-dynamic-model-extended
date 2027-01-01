@@ -10,6 +10,9 @@
 
 namespace StieTotalWin\DynaModel\Models;
 
+use CodeIgniter\Database\Exceptions\DatabaseException;
+use CodeIgniter\Database\ResultInterface;
+
 /**
  * This trait can be use inside existing \CodeIgniter\Model
  * to support any new ability like relationship feature, etc
@@ -168,6 +171,31 @@ trait DynaModelTrait
 	}
 
 	/**
+	 * Make sure a select query produced a result set.
+	 * Builder returns false when the query failed and DBDebug is off,
+	 * or the compiled SQL when it is in test mode.
+	 *
+	 * @param ResultInterface<mixed, mixed>|string|false $result
+	 *
+	 * @return ResultInterface<mixed, mixed>
+	 *
+	 * @throws DatabaseException
+	 */
+	private function requireResult($result): ResultInterface
+	{
+		if (! $result instanceof ResultInterface)
+		{
+			// One-shot settings must not leak into the next query
+			$this->tempReturnType     = $this->returnType;
+			$this->tempUseSoftDeletes = $this->useSoftDeletes;
+
+			throw new DatabaseException('Query on table "' . $this->table . '" did not return a result set.');
+		}
+
+		return $result;
+	}
+
+	/**
 	 * Override find method to fix bug on using countAllResults
 	 *
 	 * @see https://github.com/codeigniter4/CodeIgniter4/issues/2705
@@ -175,7 +203,7 @@ trait DynaModelTrait
 	 * @param null|integer|string|mixed[] $id
 	 * @param boolean                     $reset
 	 *
-	 * @return null|mixed[]
+	 * @return ($id is int|string ? mixed[]|object|null : mixed[])
 	 */
 	public function find($id = null, bool $reset = true)
 	{
@@ -192,20 +220,20 @@ trait DynaModelTrait
 		{
 			$row = $builder->whereIn($this->table . '.' . $this->primaryKey, $id)
 				->get(null, 0, $reset);
-			$row = $row->getResult($this->tempReturnType);
+			$row = $this->requireResult($row)->getResult($this->tempReturnType);
 		}
 		elseif (is_numeric($id) || is_string($id))
 		{
 			$row = $builder->where($this->table . '.' . $this->primaryKey, $id)
 				->get(null, 0, $reset);
 
-			$row = $row->getFirstRow($this->tempReturnType);
+			$row = $this->requireResult($row)->getFirstRow($this->tempReturnType);
 		}
 		else
 		{
 			$row = $builder->get(null, 0, $reset);
 
-			$row = $row->getResult($this->tempReturnType);
+			$row = $this->requireResult($row)->getResult($this->tempReturnType);
 		}
 
 		$eventData = $this->trigger('afterFind', ['id' => $id, 'data' => $row]);
@@ -222,7 +250,7 @@ trait DynaModelTrait
 	 * @param integer|null $limit
 	 * @param integer      $offset
 	 *
-	 * @return null|mixed[]
+	 * @return mixed[]
 	 */
 	public function findAll(?int $limit = null, int $offset = 0)
 	{
@@ -240,7 +268,7 @@ trait DynaModelTrait
 		$row = $builder->limit($limit, $offset)
 			->get();
 
-		$row = $row->getResult($this->tempReturnType);
+		$row = $this->requireResult($row)->getResult($this->tempReturnType);
 
 		$eventData = $this->trigger('afterFind', ['data' => $row, 'limit' => $limit, 'offset' => $offset]);
 
@@ -257,7 +285,7 @@ trait DynaModelTrait
 	 * @param string  $return row -> single row | all -> all rows
 	 * @param boolean $reset
 	 *
-	 * @return null|mixed[]
+	 * @return ($return is 'row' ? mixed[]|object|null : mixed[])
 	 */
 	public function findBy(array $where = [], string $return = 'all', bool $reset = true)
 	{
@@ -288,12 +316,12 @@ trait DynaModelTrait
 		if ($return === 'row')
 		{
 			$row = $builder->get(1, 0, $reset);
-			$row = $row->getFirstRow($this->tempReturnType);
+			$row = $this->requireResult($row)->getFirstRow($this->tempReturnType);
 		}
 		else
 		{
 			$row = $builder->get(null, 0, $reset);
-			$row = $row->getResult($this->tempReturnType);
+			$row = $this->requireResult($row)->getResult($this->tempReturnType);
 		}
 
 		$eventData = $this->trigger('afterFind', ['id' => $where, 'data' => $row]);
@@ -311,7 +339,7 @@ trait DynaModelTrait
 	 * @param string  $return row -> single row | all -> all rows
 	 * @param boolean $reset
 	 *
-	 * @return null|mixed[]
+	 * @return mixed[]|object|null
 	 */
 	public function findOneBy(array $where = [], bool $reset = true)
 	{
@@ -395,7 +423,7 @@ trait DynaModelTrait
 		$data = $this->validateFields($data);
 
 		// Next filter out protected fields
-		if (!empty($this->protectedFields))
+		if (! empty($this->protectedFields))
 		{
 			foreach ($data as $key => $val)
 			{
@@ -669,7 +697,7 @@ trait DynaModelTrait
 	/**
 	 * Get Last row from the table
 	 *
-	 * @return mixed[]|null
+	 * @return mixed[]|object|null
 	 */
 	public function last()
 	{
@@ -689,11 +717,12 @@ trait DynaModelTrait
 
 		$row = $builder->limit()->get();
 
-		$row = $row->getLastRow($this->tempReturnType);
+		$row = $this->requireResult($row)->getLastRow($this->tempReturnType);
 
 		$eventData = $this->trigger('afterFind', ['data' => $row]);
 
-		$this->tempReturnType = $this->returnType;
+		$this->tempReturnType     = $this->returnType;
+		$this->tempUseSoftDeletes = $this->useSoftDeletes;
 
 		return $eventData['data'];
 	}
@@ -879,8 +908,8 @@ trait DynaModelTrait
 
 		// Use proper prefixed table names in the join condition
 		$this->builder->join(
-			$db->prefixTable($relationInfo['table']) . " AS {$alias}", 
-			"{$alias}.{$relationInfo['primaryKey']} = {$this->table}.{$relationInfo['relationId']}", 
+			$db->prefixTable($relationInfo['table']) . " AS {$alias}",
+			"{$alias}.{$relationInfo['primaryKey']} = {$this->table}.{$relationInfo['relationId']}",
 			'left'
 		);
 	}

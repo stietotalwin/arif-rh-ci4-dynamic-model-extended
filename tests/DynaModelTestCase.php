@@ -50,7 +50,7 @@ class DynaModelTestCase extends TestCase
 	 * The name of the database group to connect to.
 	 * If not present, will use the defaultGroup.
 	 *
-	 * @var string
+	 * @var non-empty-string
 	 */
 	protected $DBGroup = 'tests';
 
@@ -87,7 +87,7 @@ class DynaModelTestCase extends TestCase
 
 	/**
 	 * Load any database test dependencies.
-	 * 
+	 *
 	 * @return void
 	 */
 	public function loadDependencies()
@@ -111,7 +111,7 @@ class DynaModelTestCase extends TestCase
 
 	/**
 	 * Load any seeder and call it.
-	 * 
+	 *
 	 * @return void
 	 */
 	public function loadSeeder()
@@ -183,5 +183,5 @@ class DynaModelTestCase extends TestCase
 		}
 
 		$this->loadSeeder();
-    }
+	}
 }
