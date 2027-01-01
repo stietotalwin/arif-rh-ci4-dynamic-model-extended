@@ -1,39 +1,32 @@
 #!/bin/sh
 
-PROJECT=`php -r "echo dirname(dirname(dirname(realpath('$0'))));"`
-STAGED_FILES_CMD=`git diff --cached --name-only --diff-filter=ACMR HEAD | grep \\\\.php`
+# Lint staged PHP files, then fix their style with the rules in phpcs.xml.dist.
 
-RED='\033[0;31m'
-NC='\033[0m'
+cd "$(git rev-parse --show-toplevel)" || exit 1
 
-# Determine if a file list is passed
-if [ "$#" -eq 1 ]
-then
-	oIFS=$IFS
-	IFS='
-	'
-	SFILES="$1"
-	IFS=$oIFS
-fi
-SFILES=${SFILES:-$STAGED_FILES_CMD}
+STAGED=$(mktemp) || exit 1
+trap 'rm -f "$STAGED"' EXIT
+
+git diff --cached --name-only --diff-filter=ACMR -z -- '*.php' > "$STAGED"
+[ -s "$STAGED" ] || exit 0
 
 echo "Checking PHP Lint..."
 echo "----------------------"
-for FILE in $SFILES
-do
-	php -l -d display_errors=0 $PROJECT/$FILE
-	if [ $? != 0 ]
-	then
-		echo -e "\nMake sure to fix ${RED}the error(s)${NC} before commit."
-		exit 1
-	fi
-	FILES="$FILES $PROJECT/$FILE"
-done
-
-if [ "$FILES" != "" ]
+if ! xargs -0 -n 1 php -d display_errors=1 -l < "$STAGED"
 then
-	echo "Running Code Sniffer..."
-	./vendor/bin/phpcbf --standard=./vendor/codeigniter4/codeigniter4-standard/CodeIgniter4 --encoding=utf-8 -n -p $FILES
+	printf '\nFix the syntax errors before commit.\n'
+	exit 1
 fi
 
-exit $?
+if [ ! -f vendor/bin/phpcbf ]
+then
+	echo "PHP_CodeSniffer is missing. Run composer install before commit."
+	exit 1
+fi
+
+echo "Running Code Sniffer..."
+xargs -0 php vendor/bin/phpcs -q < "$STAGED" && exit 0
+
+xargs -0 php vendor/bin/phpcbf -q < "$STAGED"
+printf '\nStyle problems were found. Review the fixes, stage them, and commit again.\n'
+exit 1
