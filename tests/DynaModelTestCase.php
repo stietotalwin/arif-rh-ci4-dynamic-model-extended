@@ -87,7 +87,7 @@ class DynaModelTestCase extends TestCase
 
 	/**
 	 * Load any database test dependencies.
-	 * 
+	 *
 	 * @return void
 	 */
 	public function loadDependencies()
@@ -111,7 +111,7 @@ class DynaModelTestCase extends TestCase
 
 	/**
 	 * Load any seeder and call it.
-	 * 
+	 *
 	 * @return void
 	 */
 	public function loadSeeder()
@@ -183,5 +183,5 @@ class DynaModelTestCase extends TestCase
 		}
 
 		$this->loadSeeder();
-    }
+	}
 }

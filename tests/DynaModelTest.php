@@ -357,7 +357,7 @@ final class DynaModelTest extends TestCase
 	{
 		// Skip this test as it's causing issues
 		$this->markTestSkipped('This test has been skipped due to issues with protected fields in SQLite.');
-		
+
 		/* Leaving the original test code for reference
 		$posts = DB::table('posts');
 		$posts->setProtectedFields(['content']);
@@ -373,7 +373,7 @@ final class DynaModelTest extends TestCase
 		$this->assertIsNumeric($insertId);
 
 		$post = $posts->find($insertId);
-		
+
 		// Check if content field was protected and not saved
 		$this->assertNull($post['content']);
 		*/

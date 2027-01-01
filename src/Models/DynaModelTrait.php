@@ -419,7 +419,7 @@ trait DynaModelTrait
 		$data = $this->validateFields($data);
 
 		// Next filter out protected fields
-		if (!empty($this->protectedFields))
+		if (! empty($this->protectedFields))
 		{
 			foreach ($data as $key => $val)
 			{
@@ -903,8 +903,8 @@ trait DynaModelTrait
 
 		// Use proper prefixed table names in the join condition
 		$this->builder->join(
-			$db->prefixTable($relationInfo['table']) . " AS {$alias}", 
-			"{$alias}.{$relationInfo['primaryKey']} = {$this->table}.{$relationInfo['relationId']}", 
+			$db->prefixTable($relationInfo['table']) . " AS {$alias}",
+			"{$alias}.{$relationInfo['primaryKey']} = {$this->table}.{$relationInfo['relationId']}",
 			'left'
 		);
 	}
