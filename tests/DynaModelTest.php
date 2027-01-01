@@ -498,4 +498,28 @@ final class DynaModelTest extends TestCase
 
 		$posts->find(1);
 	}
+
+	public function testFailedFindResetsTemporaryState():void
+	{
+		$authors = DB::table('authors');
+		$authors->useSoftDelete()->delete(4);
+
+		$builder = $authors->asObject()->withDeleted()->builder();
+		$builder->testMode();
+
+		try
+		{
+			$authors->findAll();
+			self::fail('Expected a DatabaseException.');
+		}
+		catch (DatabaseException $e)
+		{
+			$builder->testMode(false);
+		}
+
+		$rows = $authors->findAll();
+
+		$this->assertCount(3, $rows);
+		self::assertIsArray($rows[0]);
+	}
 }

@@ -131,11 +131,6 @@ parameters:
 			path: tests/DynaModelTest.php
 
 		-
-			message: "#^Parameter \\#2 \\$haystack of method PHPUnit\\\\Framework\\\\Assert\\:\\:assertCount\\(\\) expects Countable\\|iterable, array\\|null given\\.$#"
-			count: 1
-			path: tests/DynaModelTest.php
-
-		-
 			message: "#^Property StieTotalWin\\\\DynaModelTests\\\\DynaModelTestCase\\:\\:\\$db with generic class CodeIgniter\\\\Database\\\\BaseConnection does not specify its types\\: TConnection, TResult$#"
 			count: 1
 			path: tests/DynaModelTestCase.php

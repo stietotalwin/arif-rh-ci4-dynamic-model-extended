@@ -185,6 +185,10 @@ trait DynaModelTrait
 	{
 		if (! $result instanceof ResultInterface)
 		{
+			// One-shot settings must not leak into the next query
+			$this->tempReturnType     = $this->returnType;
+			$this->tempUseSoftDeletes = $this->useSoftDeletes;
+
 			throw new DatabaseException('Query on table "' . $this->table . '" did not return a result set.');
 		}
 
@@ -246,7 +250,7 @@ trait DynaModelTrait
 	 * @param integer|null $limit
 	 * @param integer      $offset
 	 *
-	 * @return null|mixed[]
+	 * @return mixed[]
 	 */
 	public function findAll(?int $limit = null, int $offset = 0)
 	{
