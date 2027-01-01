@@ -522,4 +522,14 @@ final class DynaModelTest extends TestCase
 		$this->assertCount(3, $rows);
 		self::assertIsArray($rows[0]);
 	}
+
+	public function testLastResetsWithDeleted():void
+	{
+		$authors = DB::table('authors');
+		$authors->useSoftDelete()->delete(4);
+
+		$authors->withDeleted()->last();
+
+		$this->assertCount(3, $authors->findAll());
+	}
 }
