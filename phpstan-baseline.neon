@@ -31,21 +31,6 @@ parameters:
 			path: src/Models/DynaModel.php
 
 		-
-			message: "#^Cannot call method getFirstRow\\(\\) on CodeIgniter\\\\Database\\\\ResultInterface\\|false\\.$#"
-			count: 2
-			path: src/Models/DynaModel.php
-
-		-
-			message: "#^Cannot call method getLastRow\\(\\) on CodeIgniter\\\\Database\\\\ResultInterface\\|false\\.$#"
-			count: 1
-			path: src/Models/DynaModel.php
-
-		-
-			message: "#^Cannot call method getResult\\(\\) on CodeIgniter\\\\Database\\\\ResultInterface\\|false\\.$#"
-			count: 4
-			path: src/Models/DynaModel.php
-
-		-
 			message: "#^Cannot call method join\\(\\) on CodeIgniter\\\\Database\\\\BaseBuilder\\|null\\.$#"
 			count: 1
 			path: src/Models/DynaModel.php
@@ -71,22 +56,7 @@ parameters:
 			path: src/Models/DynaModel.php
 
 		-
-			message: "#^Method StieTotalWin\\\\DynaModel\\\\Models\\\\DynaModel\\:\\:find\\(\\) should return array\\|null but returns array\\|object\\|null\\.$#"
-			count: 1
-			path: src/Models/DynaModel.php
-
-		-
-			message: "#^Method StieTotalWin\\\\DynaModel\\\\Models\\\\DynaModel\\:\\:findBy\\(\\) should return array\\|null but returns array\\|object\\|null\\.$#"
-			count: 1
-			path: src/Models/DynaModel.php
-
-		-
 			message: "#^Method StieTotalWin\\\\DynaModel\\\\Models\\\\DynaModel\\:\\:getDBGroup\\(\\) should return string but returns string\\|null\\.$#"
-			count: 1
-			path: src/Models/DynaModel.php
-
-		-
-			message: "#^Method StieTotalWin\\\\DynaModel\\\\Models\\\\DynaModel\\:\\:last\\(\\) should return array\\|null but returns array\\|object\\|null\\.$#"
 			count: 1
 			path: src/Models/DynaModel.php
 
@@ -146,21 +116,6 @@ parameters:
 			path: tests/DynaModelTest.php
 
 		-
-			message: "#^Cannot access offset 'id' on array\\|object\\|null\\.$#"
-			count: 1
-			path: tests/DynaModelTest.php
-
-		-
-			message: "#^Cannot access property \\$name on array\\|null\\.$#"
-			count: 1
-			path: tests/DynaModelTest.php
-
-		-
-			message: "#^Cannot access property \\$posts on array\\|null\\.$#"
-			count: 1
-			path: tests/DynaModelTest.php
-
-		-
 			message: "#^Method StieTotalWin\\\\DynaModelTests\\\\DynaModelTest\\:\\:testDeleteBy\\(\\) has no return type specified\\.$#"
 			count: 1
 			path: tests/DynaModelTest.php
@@ -171,49 +126,14 @@ parameters:
 			path: tests/DynaModelTest.php
 
 		-
-			message: "#^Offset 'name' does not exist on array\\|null\\.$#"
-			count: 3
-			path: tests/DynaModelTest.php
-
-		-
-			message: "#^Offset 'posts' does not exist on array\\|null\\.$#"
-			count: 1
-			path: tests/DynaModelTest.php
-
-		-
-			message: "#^Offset 0 does not exist on array\\|null\\.$#"
-			count: 3
-			path: tests/DynaModelTest.php
-
-		-
-			message: "#^Parameter \\#1 \\$array of function array_key_value expects array, array\\|null given\\.$#"
-			count: 1
-			path: tests/DynaModelTest.php
-
-		-
 			message: "#^Parameter \\#1 \\$id of method StieTotalWin\\\\DynaModel\\\\Models\\\\DynaModel\\:\\:find\\(\\) expects array\\|int\\|string\\|null, int\\|string\\|false given\\.$#"
 			count: 1
 			path: tests/DynaModelTest.php
 
 		-
-			message: "#^Parameter \\#2 \\$array of function dot_array_search expects array, array\\|null given\\.$#"
-			count: 2
-			path: tests/DynaModelTest.php
-
-		-
 			message: "#^Parameter \\#2 \\$haystack of method PHPUnit\\\\Framework\\\\Assert\\:\\:assertCount\\(\\) expects Countable\\|iterable, array\\|null given\\.$#"
-			count: 2
+			count: 1
 			path: tests/DynaModelTest.php
-
-		-
-			message: "#^Parameter \\#1 \\$group of static method CodeIgniter\\\\Database\\\\Config\\:\\:connect\\(\\) expects array\\|CodeIgniter\\\\Database\\\\BaseConnection\\|non\\-empty\\-string\\|null, string given\\.$#"
-			count: 1
-			path: tests/DynaModelTestCase.php
-
-		-
-			message: "#^Parameter \\#1 \\$group of static method CodeIgniter\\\\Database\\\\Config\\:\\:seeder\\(\\) expects non\\-empty\\-string\\|null, string given\\.$#"
-			count: 1
-			path: tests/DynaModelTestCase.php
 
 		-
 			message: "#^Property StieTotalWin\\\\DynaModelTests\\\\DynaModelTestCase\\:\\:\\$db with generic class CodeIgniter\\\\Database\\\\BaseConnection does not specify its types\\: TConnection, TResult$#"

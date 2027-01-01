@@ -1,5 +1,6 @@
 <?php namespace StieTotalWin\DynaModelTests;
 
+use CodeIgniter\Database\Exceptions\DatabaseException;
 use StieTotalWin\DynaModel\DB;
 use StieTotalWin\DynaModelTests\DynaModelTestCase as TestCase;
 
@@ -37,6 +38,7 @@ final class DynaModelTest extends TestCase
 		$comments->setOrderBy(['id' => 'asc']);
 		$row = $comments->resetQuery()->setOrderBy(['id' => 'desc'])->first();
 
+		self::assertIsArray($row);
 		$this->assertSame(4, $row['id']);
 	}
 
@@ -47,6 +49,7 @@ final class DynaModelTest extends TestCase
 		$authors = DB::table($table);
 		$author  = $authors->last();
 
+		self::assertIsArray($author);
 		$this->assertSame('Tante Ais', $author['name']);
 
 		// last after deleted
@@ -54,12 +57,14 @@ final class DynaModelTest extends TestCase
 
 		$author = $authors->last();
 
+		self::assertIsArray($author);
 		$this->assertSame('Simbah Mas', $author['name']);
 
 		// get last with deleted
 		$authors->asObject()->withDeleted();
 		$author = $authors->last();
 
+		self::assertInstanceOf(\stdClass::class, $author);
 		$this->assertSame('Tante Ais', $author->name);
 	}
 
@@ -209,12 +214,14 @@ final class DynaModelTest extends TestCase
 
 		$authorPosts = $authors->with('posts')->find(1);
 
+		self::assertIsArray($authorPosts);
 		$this->assertCount(2, $authorPosts['posts']);
 
 		$authorPosts = $authors->with('posts')
 								->asObject()
 								->find(1);
 
+		self::assertInstanceOf(\stdClass::class, $authorPosts);
 		$this->assertCount(2, $authorPosts->posts);
 	}
 
@@ -298,6 +305,7 @@ final class DynaModelTest extends TestCase
 		$insertID = $authors->insert($data);
 
 		$inserted = $authors->find($insertID);
+		self::assertIsArray($inserted);
 		unset($inserted['id']);
 		unset($inserted['deleted_at']);
 
@@ -323,6 +331,7 @@ final class DynaModelTest extends TestCase
 
 		$author = $authors->find($data['id']);
 
+		self::assertIsArray($author);
 		$this->assertSame($data['name'], $author['name']);
 	}
 
@@ -477,5 +486,16 @@ final class DynaModelTest extends TestCase
 		]);
 
 		$this->assertCount(1, $publishPosts);
+	}
+
+	public function testFindThrowsWhenQueryHasNoResultSet():void
+	{
+		$posts = DB::table('posts');
+		$posts->builder()->testMode();
+
+		$this->expectException(DatabaseException::class);
+		$this->expectExceptionMessage('Query on table "posts" did not return a result set.');
+
+		$posts->find(1);
 	}
 }
